@@ -7,13 +7,14 @@
 Summary:	GNOME library for deferred execution
 Summary(pl.UTF-8):	Biblioteka GNOME do odroczonego wykonywania kodu
 Name:		libdex
-Version:	1.1.0
+Version:	1.2.0
 Release:	1
 License:	LGPL v2.1+
 Group:		Libraries
-Source0:	https://download.gnome.org/sources/libdex/1.1/%{name}-%{version}.tar.xz
-# Source0-md5:	8427ad1486ec8d4cb8b7ef7b887807ef
+Source0:	https://download.gnome.org/sources/libdex/1.2/%{name}-%{version}.tar.xz
+# Source0-md5:	64aed31a7f0deb4d884a6b34b22a8689
 URL:		https://gitlab.gnome.org/GNOME/libdex
+BuildRequires:	gcc >= 6:4.7
 %{?with_apidocs:BuildRequires:	gi-docgen}
 BuildRequires:	glib2-devel >= 1:2.87
 BuildRequires:	gobject-introspection-devel
@@ -28,8 +29,8 @@ BuildRequires:	rpmbuild(macros) >= 2.042
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	vala
 BuildRequires:	xz
-Requires:	glib2 >= 1:2.87
-Requires:	liburing >= 0.7
+Requires:	glib2%{?_isa} >= 1:2.87
+Requires:	liburing%{?_isa} >= 0.7
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -51,8 +52,8 @@ asynchronicznego, opartego na stanie przyszłym.
 Summary:	Header files for Dex library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki Dex
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.87
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.87
 
 %description devel
 Header files for Dex library.
@@ -64,7 +65,7 @@ Pliki nagłówkowe biblioteki Dex.
 Summary:	Static Dex library
 Summary(pl.UTF-8):	Biblioteka statyczna Dex
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static Dex library.
@@ -78,6 +79,7 @@ Summary(pl.UTF-8):	API języka Vala dla biblioteki Dex
 Group:		Development/Libraries
 Requires:	%{name}-devel = %{version}-%{release}
 Requires:	vala
+BuildArch:	noarch
 
 %description -n vala-libdex
 Vala API for Dex library.
