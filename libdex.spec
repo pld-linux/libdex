@@ -7,12 +7,12 @@
 Summary:	GNOME library for deferred execution
 Summary(pl.UTF-8):	Biblioteka GNOME do odroczonego wykonywania kodu
 Name:		libdex
-Version:	1.2.0
+Version:	1.2.1
 Release:	1
 License:	LGPL v2.1+
 Group:		Libraries
 Source0:	https://download.gnome.org/sources/libdex/1.2/%{name}-%{version}.tar.xz
-# Source0-md5:	64aed31a7f0deb4d884a6b34b22a8689
+# Source0-md5:	87424e8940f8a1f7a8b54a60ae73b0f4
 URL:		https://gitlab.gnome.org/GNOME/libdex
 BuildRequires:	gcc >= 6:4.7
 %{?with_apidocs:BuildRequires:	gi-docgen}
